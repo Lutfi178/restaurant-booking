@@ -1,0 +1,42 @@
+:root {
+    --primary-color: #424242;
+    --primary-hover: #616161;
+    --primary-light: #f8f9fa;
+    --primary-border: #e0e0e0;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    background: linear-gradient(45deg, #424242, #616161);
+    box-shadow: 2px 0 15px rgba(0,0,0,0.2);
+    z-index: 1000;
+    width: 250px;
+}
+
+.nav-link {
+    padding: 12px 20px;
+    margin: 8px 0;
+    border-radius: 50px;
+    transition: all 0.3s;
+    color: rgba(255,255,255,0.8) !important;
+    font-size: 0.95rem;
+}
+
+.nav-link:hover, .nav-link.active {
+    background: rgba(255,255,255,0.1);
+    color: #fff !important;
+    transform: translateX(5px);
+}
+
+.nav-link i {
+    width: 20px;
+    text-align: center;
+}
+
+.badge {
+    font-size: 0.75rem;
+    padding: 0.45em 0.65em;
+}

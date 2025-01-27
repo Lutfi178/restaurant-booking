@@ -1,0 +1,238 @@
+:root {
+    --primary: #2C3639;
+    --secondary: #A27B5C;
+    --accent: #DCD7C9;
+    --text: #2C3639;
+    --background: #ffffff;
+    --gold: #C8A951;
+}
+
+/* Global Styles */
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #F5F5F5;
+    padding: 15px 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Card Styles */
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+    overflow: hidden;
+}
+
+.card-header {
+    background: var(--primary);
+    color: var(--gold);
+    border-radius: 15px 15px 0 0 !important;
+    padding: 25px 30px;
+    border-bottom: 2px solid var(--gold);
+}
+
+.card-header h4 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Section Styles */
+.info-section {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    border: 1px solid rgba(200, 169, 81, 0.1);
+}
+
+.section-title {
+    color: var(--primary);
+    font-size: 1.25rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+/* Form Controls */
+.form-control {
+    border: 1px solid rgba(200, 169, 81, 0.2);
+    border-radius: 8px;
+    padding: 12px 15px;
+    height: 48px;
+    font-size: 1rem;
+    color: var(--primary);
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 0.2rem rgba(200, 169, 81, 0.25);
+}
+
+/* Buttons */
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.btn-primary, .back-btn {
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 160px;
+    border: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #B8860B, #DAA520) !important;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #DAA520, #B8860B) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(218,165,32,0.3);
+}
+
+.back-btn {
+    background: linear-gradient(135deg, var(--primary), #3a4549);
+    color: white;
+    text-decoration: none;
+}
+
+.back-btn:hover {
+    background: linear-gradient(135deg, #3a4549, var(--primary));
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(44,54,57,0.3);
+    color: white;
+}
+
+/* Counter Styles */
+.guest-counter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    border-radius: 8px;
+    padding: 6px 10px;
+    width: 100%;
+    border: 1px solid rgba(200, 169, 81, 0.2);
+    height: 48px;
+}
+
+.counter-btn {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(200, 169, 81, 0.1);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Room Cards (Step 2) */
+.room-card {
+    border: 1px solid rgba(200, 169, 81, 0.2);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.room-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* Booking Summary (Step 3-7) */
+.booking-summary {
+    background: rgba(200, 169, 81, 0.05);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+/* Payment Section (Step 4-5) */
+.payment-method {
+    border: 2px solid rgba(200, 169, 81, 0.2);
+    border-radius: 10px;
+    padding: 15px;
+    margin: 10px 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.payment-method.selected {
+    border-color: var(--gold);
+    background: rgba(200, 169, 81, 0.05);
+}
+
+/* Invoice Styles (Step 7-8) */
+.invoice-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    padding: 30px;
+    margin: 20px auto;
+    max-width: 800px;
+}
+
+.barcode-section {
+    text-align: center;
+    margin: 20px 0;
+    padding: 15px;
+    background: rgba(200, 169, 81, 0.05);
+    border-radius: 12px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .card-header { padding: 20px; }
+    .card-header h4 { font-size: 1.3rem; }
+    .info-section { padding: 15px; }
+    .action-buttons { 
+        flex-direction: column;
+        gap: 10px;
+    }
+    .btn-primary, .back-btn {
+        width: 100%;
+        min-width: unset;
+        padding: 10px 20px;
+    }
+    .form-control, .guest-counter { height: 44px; }
+    .counter-btn {
+        width: 30px;
+        height: 30px;
+    }
+    .room-card { margin-bottom: 15px; }
+}
+
+/* Print Styles */
+@media print {
+    body { padding: 0; }
+    .no-print { display: none; }
+    .invoice-card {
+        margin: 0;
+        padding: 15px;
+        border: none;
+        box-shadow: none;
+    }
+}
