@@ -2,90 +2,100 @@
 session_start();
 include('../INCLUDES/db.php');
 
+if (!isset($_SESSION['user_id'])) {
+    $_SESSION['error'] = "Silakan login terlebih dahulu.";
+    header('Location: ../AUTH/login.php');
+    exit;
+}
+
 // Fungsi untuk menyimpan data pemesanan ke database
 function saveBooking($conn) {
     try {
         mysqli_begin_transaction($conn);
 
-        // Menghitung durasi dan total harga
-        $check_in = new DateTime($_SESSION['check_in']);
-        $check_out = new DateTime($_SESSION['check_out']);
-        $duration = $check_out->diff($check_in)->days;
-
-        // Mengambil harga kamar
-        $stmt = mysqli_prepare($conn, "SELECT price FROM rooms WHERE id = ?");
-        mysqli_stmt_bind_param($stmt, "i", $_SESSION['room_id']);
+        // Mengambil minimum spend meja
+        $stmt = mysqli_prepare($conn, "
+            SELECT t.*, ty.min_spend 
+            FROM restaurant_tables t 
+            JOIN table_types ty ON t.type_id = ty.id 
+            WHERE t.id = ?
+        ");
+        mysqli_stmt_bind_param($stmt, "i", $_SESSION['room_id']); // room_id is table_id
         mysqli_stmt_execute($stmt);
         $result = mysqli_stmt_get_result($stmt);
-        $room = mysqli_fetch_assoc($result);
+        $table = mysqli_fetch_assoc($result);
         
-        if (!$room) {
-            throw new Exception("Kamar tidak ditemukan");
+        if (!$table) {
+            throw new Exception("Meja tidak ditemukan");
         }
 
-        $total_price = $room['price'] * $duration;
+        $total_price = $table['min_spend'];
 
-        // Menambahkan data pelanggan ke tabel `customers`
-        $stmt = mysqli_prepare($conn, "INSERT INTO customers (name, email, phone, created_at) VALUES (?, ?, ?, NOW())
-            ON DUPLICATE KEY UPDATE name = VALUES(name), phone = VALUES(phone)");
-        mysqli_stmt_bind_param($stmt, "sss", $_SESSION['full_name'], $_SESSION['email'], $_SESSION['phone']);
-        if (!mysqli_stmt_execute($stmt)) {
-            throw new Exception("Error saat menyimpan pelanggan: " . mysqli_stmt_error($stmt));
-        }
-
-        // Mengambil ID pelanggan (customer_id)
-        $customer_id = mysqli_insert_id($conn);
-        if (!$customer_id) {
-            // Jika email sudah ada di tabel customers, ambil ID pelanggan dari database
-            $stmt = mysqli_prepare($conn, "SELECT id FROM customers WHERE email = ?");
-            mysqli_stmt_bind_param($stmt, "s", $_SESSION['email']);
-            mysqli_stmt_execute($stmt);
-            $result = mysqli_stmt_get_result($stmt);
-            $customer = mysqli_fetch_assoc($result);
-            if (!$customer) {
-                throw new Exception("Gagal mengambil data pelanggan.");
-            }
-            $customer_id = $customer['id'];
-        }
-
-        // Menyimpan ke tabel `bookings`
-        $stmt = mysqli_prepare($conn, "INSERT INTO bookings (
-            customer_id,
-            room_id, 
+        // Menyimpan ke tabel `reservations`
+        $stmt = mysqli_prepare($conn, "INSERT INTO reservations (
+            user_id,
+            table_id, 
             guest_name, 
             guest_email, 
             guest_phone, 
-            check_in, 
-            check_out, 
+            reservation_date, 
+            start_time, 
+            end_time, 
+            num_guests,
             special_requests,
-            total_price,
-            payment_method,
-            virtual_account,
-            payment_status,
-            booking_status,
+            status,
             created_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', 'pending', NOW())");
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', NOW())");
 
-        mysqli_stmt_bind_param($stmt, "iissssssdss",
-            $customer_id,                      // Relasi ke tabel customers
-            $_SESSION['room_id'],             // ID kamar
-            $_SESSION['full_name'],           // Nama tamu (opsional jika pelanggan tidak terdaftar)
-            $_SESSION['email'],               // Email tamu
-            $_SESSION['phone'],               // Nomor telepon tamu
-            $_SESSION['check_in'],            // Tanggal check-in
-            $_SESSION['check_out'],           // Tanggal check-out
-            $_SESSION['special_requests'],    // Permintaan khusus
-            $total_price,                     // Total harga
-            $_SESSION['payment_method'],      // Metode pembayaran
-            $_SESSION['virtual_account']      // Virtual account
+        $start_time = $_SESSION['start_time'] . ":00";
+        $end_time = $_SESSION['end_time'] . ":00";
+
+        mysqli_stmt_bind_param($stmt, "iissssssis",
+            $_SESSION['user_id'],
+            $_SESSION['room_id'],
+            $_SESSION['full_name'],
+            $_SESSION['email'],
+            $_SESSION['phone'],
+            $_SESSION['reservation_date'],
+            $start_time,
+            $end_time,
+            $_SESSION['num_guests'],
+            $_SESSION['special_requests']
         );
 
         if (!mysqli_stmt_execute($stmt)) {
-            throw new Exception("Error saat menyimpan pemesanan: " . mysqli_stmt_error($stmt));
+            throw new Exception("Error saat menyimpan reservasi: " . mysqli_stmt_error($stmt));
         }
 
-        $_SESSION['booking_id'] = mysqli_insert_id($conn);
+        $reservation_id = mysqli_insert_id($conn);
+        $_SESSION['booking_id'] = $reservation_id;
         $_SESSION['total_price'] = $total_price;
+
+        // Menyimpan ke tabel `payments`
+        $stmt = mysqli_prepare($conn, "INSERT INTO payments (
+            reservation_id,
+            amount,
+            payment_method,
+            virtual_account,
+            status,
+            payment_date
+        ) VALUES (?, ?, ?, ?, 'pending', NOW())");
+
+        mysqli_stmt_bind_param($stmt, "idss",
+            $reservation_id,
+            $total_price,
+            $_SESSION['payment_method'],
+            $_SESSION['virtual_account']
+        );
+
+        if (!mysqli_stmt_execute($stmt)) {
+            throw new Exception("Error saat menyimpan pembayaran: " . mysqli_stmt_error($stmt));
+        }
+
+        // Update status meja menjadi reserved
+        $stmtUpdate = mysqli_prepare($conn, "UPDATE restaurant_tables SET status = 'reserved' WHERE id = ?");
+        mysqli_stmt_bind_param($stmtUpdate, "i", $_SESSION['room_id']);
+        mysqli_stmt_execute($stmtUpdate);
 
         mysqli_commit($conn);
         return true;
@@ -104,22 +114,22 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     switch ($step) {
         case 1:
             // Validate dates and guests
-            if (empty($_POST['check_in']) || empty($_POST['check_out'])) {
-                $_SESSION['error'] = "Silakan pilih tanggal check-in dan check-out";
+            if (empty($_POST['reservation_date']) || empty($_POST['start_time']) || empty($_POST['end_time'])) {
+                $_SESSION['error'] = "Silakan pilih tanggal dan waktu reservasi";
                 header('Location: booking.php?step=1');
                 exit;
             }
-            $_SESSION['check_in'] = $_POST['check_in'];
-            $_SESSION['check_out'] = $_POST['check_out'];
-            $_SESSION['adults'] = (int)$_POST['adults'];
-            $_SESSION['children'] = isset($_POST['children']) ? (int)$_POST['children'] : 0;
+            $_SESSION['reservation_date'] = $_POST['reservation_date'];
+            $_SESSION['start_time'] = $_POST['start_time'];
+            $_SESSION['end_time'] = $_POST['end_time'];
+            $_SESSION['num_guests'] = (int)$_POST['num_guests'];
             header('Location: booking.php?step=2');
             exit;
     
         case 2:
-            // Validate room selection
+            // Validate table selection
             if (empty($_POST['room_id'])) {
-                $_SESSION['error'] = "Silakan pilih kamar";
+                $_SESSION['error'] = "Silakan pilih meja";
                 header('Location: booking.php?step=2');
                 exit;
             }

@@ -3,42 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pemesanan Kamar</title>
+    <title>Reservasi Meja - Restaurant Dapur Rasa</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" rel="stylesheet">
     <link rel="icon" type="image/png" href="../ASSETS/pagelogo.png">
     <style>
 :root {
-    --primary: #2C3639;
-    --secondary: #A27B5C;
-    --accent: #DCD7C9;
-    --text: #2C3639;
+    --primary: #0F172A;
+    --secondary: #1E293B;
+    --accent: #F8FAFC;
+    --text: #334155;
     --background: #ffffff;
-    --gold: #C8A951;
+    --gold: #D4AF37;
 }
 
 body {
-    font-family: 'Roboto', sans-serif;
-    background-color: #F5F5F5;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #F8FAFC;
     padding: 15px 0;
 }
 
 .container {
-    max-width: 1200px;
+    max-width: 800px;
     margin: 0 auto;
-}
-
-.container.my-5 {
-    margin-top: 1.5rem !important;
-    margin-bottom: 1.5rem !important;
 }
 
 .card {
     border: none;
     border-radius: 15px;
     box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-    transition: all 0.3s;
     overflow: hidden;
 }
 
@@ -257,59 +251,61 @@ body {
         min-width: unset;
         padding: 10px 20px;
     }
-    
-    .form-control {
-        height: 44px;
-        font-size: 0.95rem;
-    }
-    
-    .guest-counter {
-        height: 44px;
-    }
-    
-    .counter-btn {
-        width: 30px;
-        height: 30px;
-    }
 }
 </style>
-
 </head>
 <body>
 
     <div class="container my-5">
         <div class="card">
             <div class="card-header">
-                <h4 class="mb-0"><i class="fas fa-calendar-alt me-2"></i>Pemesanan Kamar</h4>
+                <h4 class="mb-0"><i class="fas fa-calendar-alt me-2"></i>Reservasi Meja Restoran</h4>
             </div>
             
             <div class="card-body p-4">
+                <?php if (isset($_SESSION['error'])): ?>
+                    <div class="alert alert-danger">
+                        <?php 
+                        echo $_SESSION['error']; 
+                        unset($_SESSION['error']);
+                        ?>
+                    </div>
+                <?php endif; ?>
+                
                 <form method="POST" action="proses_booking.php?step=1" onsubmit="return validateBookingForm()">
-                    <!-- Periode Menginap Section -->
+                    <!-- Tanggal dan Waktu Section -->
                     <div class="info-section">
                         <h5 class="section-title">
                             <i class="fas fa-clock"></i>
-                            Periode Menginap
+                            Waktu Reservasi
                         </h5>
                         <div class="row g-3">
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <div class="form-group">
-                                    <label class="form-label" for="check_in">
-                                        <i class="fas fa-calendar-check me-2"></i>Check-in
+                                    <label class="form-label" for="reservation_date">
+                                        <i class="fas fa-calendar-day me-2"></i>Tanggal
                                     </label>
-                                    <input type="text" id="check_in" name="check_in" 
+                                    <input type="text" id="reservation_date" name="reservation_date" 
                                         class="form-control" 
-                                        placeholder="Pilih Tanggal Check-in" required>
+                                        placeholder="Pilih Tanggal" required>
                                 </div>
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <div class="form-group">
-                                    <label class="form-label" for="check_out">
-                                        <i class="fas fa-calendar-times me-2"></i>Check-out
+                                    <label class="form-label" for="start_time">
+                                        <i class="fas fa-hourglass-start me-2"></i>Jam Mulai
                                     </label>
-                                    <input type="text" id="check_out" name="check_out" 
-                                        class="form-control" 
-                                        placeholder="Pilih Tanggal Check-out" required>
+                                    <input type="time" id="start_time" name="start_time" 
+                                        class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="form-label" for="end_time">
+                                        <i class="fas fa-hourglass-end me-2"></i>Jam Selesai
+                                    </label>
+                                    <input type="time" id="end_time" name="end_time" 
+                                        class="form-control" required>
                                 </div>
                             </div>
                         </div>
@@ -319,38 +315,21 @@ body {
                     <div class="info-section">
                         <h5 class="section-title">
                             <i class="fas fa-users"></i>
-                            Jumlah Tamu
+                            Jumlah Pengunjung
                         </h5>
                         <div class="row g-3">
-                            <div class="col-md-6">
+                            <div class="col-12">
                                 <label class="form-label">
-                                    <i class="fas fa-user me-2"></i>Dewasa
+                                    <i class="fas fa-user me-2"></i>Jumlah Orang
                                 </label>
-                                <div class="guest-counter">
-                                    <button type="button" class="counter-btn" id="decrease-adults">
+                                <div class="guest-counter" style="max-width: 300px;">
+                                    <button type="button" class="counter-btn" id="decrease-guests">
                                         <i class="fas fa-minus"></i>
                                     </button>
-                                    <input type="number" id="adults" name="adults" 
-                                        class="counter-value" value="1" min="1" max="3" 
+                                    <input type="number" id="num_guests" name="num_guests" 
+                                        class="counter-value" value="1" min="1" max="20" 
                                         required readonly>
-                                    <button type="button" class="counter-btn" id="increase-adults">
-                                        <i class="fas fa-plus"></i>
-                                    </button>
-                                </div>
-                            </div>
-                            
-                            <div class="col-md-6">
-                                <label class="form-label">
-                                    <i class="fas fa-child me-2"></i>Anak-anak
-                                </label>
-                                <div class="guest-counter">
-                                    <button type="button" class="counter-btn" id="decrease-children">
-                                        <i class="fas fa-minus"></i>
-                                    </button>
-                                    <input type="number" id="children" name="children" 
-                                        class="counter-value" value="0" min="0" max="2" 
-                                        readonly>
-                                    <button type="button" class="counter-btn" id="increase-children">
+                                    <button type="button" class="counter-btn" id="increase-guests">
                                         <i class="fas fa-plus"></i>
                                     </button>
                                 </div>
@@ -359,143 +338,76 @@ body {
                     </div>
 
                     <div class="action-buttons">
-                    <button type="submit" class="btn btn-primary">
-                        <i class="fas fa-search me-2"></i>Cari Kamar
-                    </button>
-                    <a href="../PAGES/dashboard.php" class="back-btn">
-                        <i class="fas fa-home me-2"></i>Beranda
-                    </a>
-                </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-search me-2"></i>Cari Meja
+                        </button>
+                        <a href="../PAGES/dashboard.php" class="back-btn">
+                            <i class="fas fa-home me-2"></i>Beranda
+                        </a>
+                    </div>
                 </form>
             </div>
         </div>
     </div>
 
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        // Inisialisasi flatpickr untuk check-in
-        const checkInPicker = flatpickr("#check_in", {
-            dateFormat: "Y-m-d",
-            minDate: "today",
-            onChange: function(selectedDates) {
-                // Set tanggal minimal check-out ke hari setelah check-in
-                if (selectedDates[0]) {
-                    let nextDay = new Date(selectedDates[0]);
-                    nextDay.setDate(nextDay.getDate() + 1);
-                    checkOutPicker.set('minDate', nextDay);
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            flatpickr("#reservation_date", {
+                dateFormat: "Y-m-d",
+                minDate: "today"
+            });
+
+            function handleGuestCount(action) {
+                const guestsInput = document.getElementById('num_guests');
+                let currentValue = parseInt(guestsInput.value);
+
+                if (action === 'decrease' && currentValue > 1) {
+                    guestsInput.value = currentValue - 1;
+                } else if (action === 'increase' && currentValue < 20) {
+                    guestsInput.value = currentValue + 1;
                 }
+
+                updateGuestButtonStates();
             }
+
+            function updateGuestButtonStates() {
+                const currentValue = parseInt(document.getElementById('num_guests').value);
+                document.getElementById('decrease-guests').disabled = currentValue <= 1;
+                document.getElementById('increase-guests').disabled = currentValue >= 20;
+            }
+
+            document.getElementById('decrease-guests').addEventListener('click', () => handleGuestCount('decrease'));
+            document.getElementById('increase-guests').addEventListener('click', () => handleGuestCount('increase'));
+
+            updateGuestButtonStates();
         });
 
-        // Inisialisasi flatpickr untuk check-out
-        const checkOutPicker = flatpickr("#check_out", {
-            dateFormat: "Y-m-d",
-            minDate: "today"
-        });
+        function validateBookingForm() {
+            const date = document.getElementById('reservation_date').value;
+            const start = document.getElementById('start_time').value;
+            const end = document.getElementById('end_time').value;
+            const guests = parseInt(document.getElementById('num_guests').value);
 
-        // Fungsi untuk mengatur jumlah tamu dewasa
-        function handleAdultCount(action) {
-            const adultsInput = document.getElementById('adults');
-            let currentValue = parseInt(adultsInput.value);
-
-            if (action === 'decrease' && currentValue > 1) {
-                adultsInput.value = currentValue - 1;
-            } else if (action === 'increase' && currentValue < 3) {
-                adultsInput.value = currentValue + 1;
+            if (!date || !start || !end) {
+                alert('Silakan lengkapi tanggal dan jam reservasi.');
+                return false;
             }
 
-            // Update status tombol
-            updateAdultButtonStates();
-            updateTotalGuests();
-        }
-
-        // Fungsi untuk mengatur jumlah anak
-        function handleChildCount(action) {
-            const childrenInput = document.getElementById('children');
-            let currentValue = parseInt(childrenInput.value);
-
-            if (action === 'decrease' && currentValue > 0) {
-                childrenInput.value = currentValue - 1;
-            } else if (action === 'increase' && currentValue < 2) {
-                childrenInput.value = currentValue + 1;
+            if (start >= end) {
+                alert('Jam selesai harus lebih lambat dari jam mulai.');
+                return false;
             }
 
-            // Update status tombol
-            updateChildButtonStates();
-            updateTotalGuests();
+            if (!guests || guests < 1) {
+                alert('Minimal harus ada 1 pengunjung.');
+                return false;
+            }
+
+            return true;
         }
-
-        // Fungsi untuk mengupdate status tombol dewasa
-        function updateAdultButtonStates() {
-            const currentValue = parseInt(document.getElementById('adults').value);
-            document.getElementById('decrease-adults').disabled = currentValue <= 1;
-            document.getElementById('increase-adults').disabled = currentValue >= 3;
-        }
-
-        // Fungsi untuk mengupdate status tombol anak
-        function updateChildButtonStates() {
-            const currentValue = parseInt(document.getElementById('children').value);
-            document.getElementById('decrease-children').disabled = currentValue <= 0;
-            document.getElementById('increase-children').disabled = currentValue >= 2;
-        }
-
-        // Fungsi untuk mengupdate total tamu
-        function updateTotalGuests() {
-            const adults = parseInt(document.getElementById('adults').value) || 0;
-            const children = parseInt(document.getElementById('children').value) || 0;
-            document.getElementById('guests').value = adults + children;
-        }
-
-        // Event listeners untuk tombol-tombol
-        document.getElementById('decrease-adults').addEventListener('click', () => handleAdultCount('decrease'));
-        document.getElementById('increase-adults').addEventListener('click', () => handleAdultCount('increase'));
-        document.getElementById('decrease-children').addEventListener('click', () => handleChildCount('decrease'));
-        document.getElementById('increase-children').addEventListener('click', () => handleChildCount('increase'));
-
-        // Set nilai awal
-        document.getElementById('adults').value = "1";
-        document.getElementById('children').value = "0";
-        updateAdultButtonStates();
-        updateChildButtonStates();
-        updateTotalGuests();
-    });
-
-    // Fungsi validasi form
-    function validateBookingForm() {
-        const checkIn = document.getElementById('check_in').value;
-        const checkOut = document.getElementById('check_out').value;
-        const adults = parseInt(document.getElementById('adults').value);
-
-        if (!checkIn || !checkOut) {
-            alert('Silakan pilih tanggal Check-in dan Check-out');
-            return false;
-        }
-
-        const checkInDate = new Date(checkIn);
-        const checkOutDate = new Date(checkOut);
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-
-        if (checkInDate < today) {
-            alert('Tanggal Check-in tidak boleh kurang dari hari ini');
-            return false;
-        }
-
-        if (checkOutDate <= checkInDate) {
-            alert('Tanggal Check-out harus lebih besar dari tanggal Check-in');
-            return false;
-        }
-
-        if (!adults || adults < 1) {
-            alert('Minimal harus ada 1 tamu dewasa');
-            return false;
-        }
-
-        return true;
-    }
-</script>
+    </script>
 </body>
 </html>

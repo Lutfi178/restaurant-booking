@@ -170,28 +170,28 @@ body {
     <!-- Hotel Introduction -->
     <div class="card">
         <div class="card-header">
-            <h4 class="mb-0"><i class="fas fa-hotel me-2"></i>Tentang Kami</h4>
+            <h4 class="mb-0"><i class="fas fa-utensils me-2"></i>Tentang Kami</h4>
         </div>
         <div class="row g-0">
             <div class="col-lg-6">
                 <img src="https://storage.googleapis.com/a1aa/image/MqlbsaBCNR6sLZVw7dFPCUKWtqgwl3UniR8b3BJk2JYORteJA.jpg" 
                      class="w-100 h-100 object-fit-cover" 
-                     alt="Hotel Exterior">
+                     alt="Restaurant Exterior">
             </div>
             <div class="col-lg-6">
                 <div class="card-body p-5">
-                    <h3 class="mb-4">Selamat Datang di Hotel Gajah Suite</h3>
+                    <h3 class="mb-4">Selamat Datang di Restaurant Dapur Rasa</h3>
                     <p class="text-muted mb-4">
-                        Didirikan pada tahun 2010, Hotel Gajah Suite telah menjadi simbol kemewahan 
-                        dan keramahan di jantung kota. Dengan lokasi strategis dan layanan premium, 
-                        kami berkomitmen memberikan pengalaman menginap tak terlupakan bagi setiap tamu.
+                        Didirikan pada tahun 2010, Restaurant Dapur Rasa telah menjadi simbol kemewahan 
+                        kuliner dan keramahan di jantung kota. Dengan lokasi strategis dan hidangan premium, 
+                        kami berkomitmen memberikan pengalaman bersantap tak terlupakan bagi setiap pelanggan.
                     </p>
                     <div class="row g-4 mt-2">
                         <div class="col-6">
                             <div class="stat-item">
-                                <i class="fas fa-bed fa-2x mb-2"></i>
-                                <h4 class="mb-1">150+</h4>
-                                <p class="text-muted mb-0">Kamar Mewah</p>
+                                <i class="fas fa-chair fa-2x mb-2"></i>
+                                <h4 class="mb-1">50+</h4>
+                                <p class="text-muted mb-0">Meja Eksklusif</p>
                             </div>
                         </div>
                         <div class="col-6">
@@ -205,7 +205,7 @@ body {
                             <div class="stat-item">
                                 <i class="fas fa-smile fa-2x mb-2"></i>
                                 <h4 class="mb-1">10K+</h4>
-                                <p class="text-muted mb-0">Tamu Puas</p>
+                                <p class="text-muted mb-0">Pelanggan Puas</p>
                             </div>
                         </div>
                         <div class="col-6">
@@ -271,14 +271,14 @@ body {
                     <div class="timeline-dot"></div>
                     <div class="timeline-content">
                         <h4>2010</h4>
-                        <p class="mb-0">Awal mula Hotel Gajah Suite didirikan</p>
+                        <p class="mb-0">Awal mula Restaurant Dapur Rasa didirikan</p>
                     </div>
                 </div>
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
                     <div class="timeline-content">
                         <h4>2015</h4>
-                        <p class="mb-0">Ekspansi dengan penambahan 100 kamar</p>
+                        <p class="mb-0">Ekspansi dengan penambahan area outdoor dan ruang VIP</p>
                     </div>
                 </div>
                 <div class="timeline-item">
@@ -292,7 +292,7 @@ body {
                     <div class="timeline-dot"></div>
                     <div class="timeline-content">
                         <h4>2023</h4>
-                        <p class="mb-0">Pencapaian status hotel bintang 5</p>
+                        <p class="mb-0">Pencapaian status Restoran Terbaik</p>
                     </div>
                 </div>
             </div>
@@ -309,7 +309,7 @@ body {
                 <div class="col-md-4">
                     <div class="award-item">
                         <i class="fas fa-award fa-3x mb-3"></i>
-                        <h5>Hotel Terbaik 2023</h5>
+                        <h5>Restoran Terbaik 2023</h5>
                         <p class="text-muted mb-0">Travel Awards Indonesia</p>
                     </div>
                 </div>
@@ -317,7 +317,7 @@ body {
                     <div class="award-item">
                         <i class="fas fa-star fa-3x mb-3"></i>
                         <h5>5 Bintang</h5>
-                        <p class="text-muted mb-0">Luxury Hotel Standards</p>
+                        <p class="text-muted mb-0">Luxury Dining Standards</p>
                     </div>
                 </div>
                 <div class="col-md-4">

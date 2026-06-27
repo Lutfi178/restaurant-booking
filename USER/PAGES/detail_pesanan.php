@@ -5,23 +5,32 @@ if (session_status() == PHP_SESSION_NONE) {
 
 include('../INCLUDES/db.php'); 
 
+$booking_id = isset($_GET['id']) ? (int)$_GET['id'] : (isset($_SESSION['booking_id']) ? $_SESSION['booking_id'] : 0);
 
 // Get booking details
 $stmt = $conn->prepare("
-    SELECT b.*, r.type as room_type, r.price as room_price
-    FROM bookings b
-    JOIN rooms r ON b.room_id = r.id
-    WHERE b.id = ?
+    SELECT r.*, t.table_number, ty.name as type_name, p.payment_method, p.status as payment_status, p.amount as total_price
+    FROM reservations r
+    JOIN restaurant_tables t ON r.table_id = t.id
+    JOIN table_types ty ON t.type_id = ty.id
+    LEFT JOIN payments p ON p.reservation_id = r.id
+    WHERE r.id = ?
 ");
-$stmt->bind_param("i", $_SESSION['booking_id']);
+$stmt->bind_param("i", $booking_id);
 $stmt->execute();
 $booking = $stmt->get_result()->fetch_assoc();
 
+if (!$booking) {
+    $_SESSION['error'] = "Reservasi tidak ditemukan.";
+    header('Location: pesanan.php');
+    exit;
+}
+
 // Generate QR Code content
-$qrContent = "BOOKING#{$booking['id']}\n";
+$qrContent = "RESERVATION#{$booking['id']}\n";
 $qrContent .= "NAME:{$booking['guest_name']}\n";
-$qrContent .= "CHECKIN:{$booking['check_in']}\n";
-$qrContent .= "CHECKOUT:{$booking['check_out']}\n";
+$qrContent .= "DATE:{$booking['reservation_date']}\n";
+$qrContent .= "TIME:{$booking['start_time']} - {$booking['end_time']}\n";
 $qrContent .= "AMOUNT:Rp" . number_format($booking['total_price'], 0, ',', '.');
 
 ?>
@@ -31,23 +40,23 @@ $qrContent .= "AMOUNT:Rp" . number_format($booking['total_price'], 0, ',', '.');
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nota Pemesanan</title>
+    <title>Nota Pemesanan - Restaurant Dapur Rasa</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
     <link rel="icon" type="image/png" href="../ASSETS/pagelogo.png">
     <style>
 :root {
-    --primary: #2C3639;
-    --secondary: #A27B5C;
-    --accent: #DCD7C9;
-    --text: #2C3639;
+    --primary: #0F172A;
+    --secondary: #1E293B;
+    --accent: #F8FAFC;
+    --text: #334155;
     --background: #ffffff;
-    --gold: #C8A951;
+    --gold: #D4AF37;
 }
 
 body {
-    background-color: #F5F5F5;
-    font-family: 'Roboto', sans-serif;
+    background-color: #F8FAFC;
+    font-family: 'Plus Jakarta Sans', sans-serif;
     padding: 15px 0;
 }
 
@@ -59,7 +68,6 @@ body {
     margin: 10px auto;
     max-width: 750px;
     border: 1px solid rgba(200, 169, 81, 0.1);
-    transition: all 0.3s ease;
 }
 
 .invoice-header {
@@ -69,13 +77,13 @@ body {
 }
 
 .hotel-logo {
-    max-width: 50px;
+    max-width: 55px;
     height: auto;
     margin-bottom: 8px;
 }
 
 .invoice-title {
-    font-size: 20px;
+    font-size: 22px;
     color: var(--primary);
     font-weight: 700;
     margin-bottom: 3px;
@@ -111,11 +119,6 @@ h2 {
     margin-bottom: 8px;
     padding: 6px 8px;
     border-bottom: 1px solid rgba(200, 169, 81, 0.1);
-    transition: background-color 0.2s ease;
-}
-
-.detail-row:hover {
-    background-color: rgba(200, 169, 81, 0.03);
 }
 
 .detail-label {
@@ -144,11 +147,6 @@ h2 {
     background: white;
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-    transition: transform 0.3s ease;
-}
-
-.qr-code img:hover {
-    transform: scale(1.05);
 }
 
 .total-section {
@@ -235,12 +233,6 @@ h2 {
     color: white;
 }
 
-.print-btn i, .back-btn i {
-    color: white;
-    margin-right: 8px;
-    font-size: 0.9rem;
-}
-
 @media print {
     body { 
         padding: 0; 
@@ -254,38 +246,8 @@ h2 {
     .no-print { 
         display: none; 
     }
-    .hotel-logo {
-        max-width: 50px;
-    }
-}
-
-@media (max-width: 768px) {
-    .invoice-card { 
-        padding: 12px; 
-    }
-    .invoice-title { 
-        font-size: 18px; 
-    }
-    .detail-label, .detail-value { 
-        font-size: 0.85rem; 
-    }
-    .qr-code img { 
-        max-width: 90px; 
-    }
-    .action-buttons {
-        flex-direction: column;
-        gap: 10px;
-    }
-    .print-btn, .back-btn {
-        width: 100%;
-        min-width: unset;
-    }
-    .hotel-logo {
-        max-width: 50px;
-    }
 }
 </style>
-
 </head>
 <body>
     <div class="container">
@@ -293,14 +255,14 @@ h2 {
             <!-- Invoice Header -->
             <div class="invoice-header d-flex justify-content-between align-items-center">
                 <div>
-                    <img src="../ASSETS/pagelogo.png" alt="Hotel Logo" class="hotel-logo">
-                    <h1 class="invoice-title">Aurora Hotel</h1>
+                    <img src="../ASSETS/pagelogo.png" alt="Logo" class="hotel-logo">
+                    <h1 class="invoice-title">Restaurant Dapur Rasa</h1>
                     <p class="mb-0">Jl. Dr. Rajiman No. 123, Laweyan, Surakarta</p>
                     <p class="mb-0">Surakarta, Indonesia</p>
                     <p>Tel: 087 817 067 933</p>
                 </div>
                 <div class="text-end">
-                    <h2>NOTA PEMESANAN</h2>
+                    <h2>NOTA RESERVASI</h2>
                     <p class="mb-0">No: <?php echo sprintf('INV/%s/%06d', date('Ymd'), $booking['id']); ?></p>
                     <p>Tanggal: <?php echo date('d/m/Y H:i', strtotime($booking['created_at'])); ?></p>
                 </div>
@@ -308,9 +270,9 @@ h2 {
 
             <!-- Customer Details -->
             <div class="booking-details">
-                <h5 class="mb-4">Detail Tamu</h5>
+                <h5 class="mb-4">Detail Pengunjung</h5>
                 <div class="detail-row">
-                    <span class="detail-label">Nama Tamu</span>
+                    <span class="detail-label">Nama Pelanggan</span>
                     <span class="detail-value"><?php echo htmlspecialchars($booking['guest_name']); ?></span>
                 </div>
                 <div class="detail-row">
@@ -325,28 +287,32 @@ h2 {
 
             <!-- Booking Details -->
             <div class="booking-details">
-                <h5 class="mb-4">Detail Pemesanan</h5>
+                <h5 class="mb-4">Detail Reservasi</h5>
                 <div class="detail-row">
-                    <span class="detail-label">Tipe Kamar</span>
-                    <span class="detail-value"><?php echo htmlspecialchars($booking['room_type']); ?></span>
+                    <span class="detail-label">Meja</span>
+                    <span class="detail-value"><?php echo htmlspecialchars($booking['table_number']); ?> (<?php echo htmlspecialchars($booking['type_name']); ?>)</span>
                 </div>
                 <div class="detail-row">
-                    <span class="detail-label">Check-in</span>
-                    <span class="detail-value"><?php echo date('d F Y', strtotime($booking['check_in'])); ?></span>
+                    <span class="detail-label">Tanggal Reservasi</span>
+                    <span class="detail-value"><?php echo date('d F Y', strtotime($booking['reservation_date'])); ?></span>
                 </div>
                 <div class="detail-row">
-                    <span class="detail-label">Check-out</span>
-                    <span class="detail-value"><?php echo date('d F Y', strtotime($booking['check_out'])); ?></span>
+                    <span class="detail-label">Waktu</span>
+                    <span class="detail-value"><?php echo htmlspecialchars($booking['start_time']); ?> - <?php echo htmlspecialchars($booking['end_time']); ?></span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Jumlah Orang</span>
+                    <span class="detail-value"><?php echo htmlspecialchars($booking['num_guests']); ?> Orang</span>
                 </div>
                 <div class="detail-row">
                     <span class="detail-label">Metode Pembayaran</span>
-                    <span class="detail-value">Bank <?php echo strtoupper($booking['payment_method']); ?></span>
+                    <span class="detail-value">Bank <?php echo strtoupper($booking['payment_method'] ?? 'Transfer'); ?></span>
                 </div>
                 <div class="detail-row">
                     <span class="detail-label">Status Pembayaran</span>
                     <span class="detail-value">
-                        <span class="badge bg-<?php echo $booking['payment_status'] == 'paid' ? 'success' : 'warning'; ?>">
-                            <?php echo strtoupper($booking['payment_status']); ?>
+                        <span class="badge bg-<?php echo ($booking['payment_status'] == 'paid') ? 'success' : 'warning'; ?>">
+                            <?php echo strtoupper($booking['payment_status'] ?? 'pending'); ?>
                         </span>
                     </span>
                 </div>
@@ -355,36 +321,38 @@ h2 {
             <!-- Total Section -->
             <div class="total-section">
                 <div class="total-row">
-                    <span>Total Pembayaran</span>
+                    <span>Minimum Spend (Total)</span>
                     <span>Rp <?php echo number_format($booking['total_price'], 0, ',', '.'); ?></span>
                 </div>
             </div>
 
             <!-- QR Code -->
             <div class="qr-code">
-                <img src="../ASSETS/barcode.png"alt="Booking QR Code" class="img-fluid">
-                <p class="mt-2">Scan untuk detail pemesanan</p>
+                <img src="../ASSETS/barcode.png" alt="QR Code" class="img-fluid">
+                <p class="mt-2">Scan untuk detail reservasi</p>
             </div>
 
             <!-- Terms -->
             <div class="terms mt-4">
                 <p class="small text-muted mb-0">
-                    * Nota ini adalah bukti pemesanan yang sah
-                    <br>* Harap tunjukkan saat check-in
-                    <br>* Pembatalan dapat dilakukan 24 jam sebelum check-in
+                    * Nota ini adalah bukti reservasi meja yang sah.
+                    <br>* Harap tunjukkan nota ini saat datang ke restoran.
+                    <br>* Pembatalan dapat dilakukan maksimal 2 jam sebelum waktu reservasi.
                 </p>
             </div>
 
             <div class="action-buttons no-print">
-    <a href="pesanan.php" class="back-btn"> 
-        <i class="fas fa-arrow-left me-2"></i>Kembali
-    </a>
-    <button onclick="window.print()" class="print-btn">
-        <i class="fas fa-print me-2"></i>Cetak Nota
-    </button>
-    <a href="../PAGES/dashboard.php" class="back-btn">
-        <i class="fas fa-home me-2"></i>Beranda
-    </a>
-</div>
+                <a href="pesanan.php" class="back-btn">
+                    <i class="fas fa-arrow-left me-2"></i>Kembali
+                </a>
+                <button onclick="window.print()" class="print-btn">
+                    <i class="fas fa-print me-2"></i>Cetak Nota
+                </button>
+                <a href="../PAGES/dashboard.php" class="back-btn">
+                    <i class="fas fa-home me-2"></i>Beranda
+                </a>
+            </div>
+        </div>
+    </div>
 </body>
 </html>

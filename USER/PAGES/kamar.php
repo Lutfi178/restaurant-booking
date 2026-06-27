@@ -7,14 +7,16 @@ include('../INCLUDES/header.php');
 $username = isset($_SESSION['username']) ? $_SESSION['username'] : 'Guest';
 $email = isset($_SESSION['email']) ? $_SESSION['email'] : '';
 
-// Get all rooms data
-$rooms_query = "SELECT * FROM rooms"; 
+// Get all tables data
+$rooms_query = "SELECT t.*, ty.name as type_name, ty.description, ty.min_spend 
+               FROM restaurant_tables t 
+               JOIN table_types ty ON t.type_id = ty.id"; 
 $rooms_result = $conn->query($rooms_query);
 
 // Function to get image path
 function getImagePath($imageName) {
     if (empty($imageName)) {
-        return "../ASSETS/default-room.jpg";
+        return "../ASSETS/outdoor.jpg";
     }
     return "../../ADMIN/uploads/" . $imageName;
 }
@@ -25,7 +27,7 @@ function getImagePath($imageName) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hotel Suite</title>
+    <title>Restaurant Dapur Rasa - Reservasi Meja</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
     <link rel="icon" type="image/png" href="../ASSETS/pagelogo.png">
@@ -228,7 +230,7 @@ function getImagePath($imageName) {
 <div class="container my-5">
   <div class="card">
     <div class="card-header">
-      <h4 class="mb-0"><i class="fas fa-bed me-2"></i>Tipe Kamar</h4>
+      <h4 class="mb-0"><i class="fas fa-chair me-2"></i>Daftar Meja Restoran</h4>
     </div>
 
     <div class="card-body">
@@ -238,61 +240,26 @@ function getImagePath($imageName) {
                 <div class="card h-100">
                     <img src="<?php echo getImagePath($room['image']); ?>" 
                          class="card-img-top" 
-                         alt="<?php echo htmlspecialchars($room['type']); ?>"
-                         onerror="this.src='../ASSETS/default-room.jpg'">
+                          alt="<?php echo htmlspecialchars($room['table_number']); ?>"
+                          onerror="this.src='../ASSETS/outdoor.jpg'">
               <div class="card-body">
-                <h5 class="card-title fw-bold mb-3"><?php echo $room['type']; ?></h5>
+                <h5 class="card-title fw-bold mb-3"><?php echo htmlspecialchars($room['table_number']); ?> (<?php echo htmlspecialchars($room['type_name']); ?>)</h5>
                 <div class="mb-3">
                   <div class="d-flex align-items-center mb-2">
-                    <i class="fas fa-expand room-info-icon me-2"></i>
-                    <span><?php echo $room['size']; ?> m²</span>
-                    <i class="fas fa-user-friends room-info-icon ms-4 me-2"></i>
-                    <span><?php echo $room['capacity']; ?> Tamu</span>
-                    <i class="fas fa-bed room-info-icon ms-4 me-2"></i>
-                    <span><?php echo $room['bed_type']; ?> Bed</span>
+                    <i class="fas fa-users room-info-icon me-2"></i>
+                    <span>Kapasitas: <?php echo htmlspecialchars($room['capacity']); ?> Orang</span>
+                    <i class="fas fa-info-circle room-info-icon ms-4 me-2"></i>
+                    <span>Status: <?php echo htmlspecialchars(ucfirst($room['status'])); ?></span>
                   </div>
                 </div>
-                <p class="text-muted"><?php echo $room['description']; ?></p>
-                <div class="d-flex flex-wrap gap-2 mb-3">
-                  <span class="badge bg-light text-dark">
-                    <i class="fas fa-wifi me-1"></i>WiFi
-                  </span>
-                  <span class="badge bg-light text-dark">
-                    <i class="fas fa-tv me-1"></i>Smart TV
-                </span>
-                <span class="badge bg-light text-dark">
-                    <i class="fas fa-snowflake me-1"></i>AC
-                </span>
-                <span class="badge bg-light text-dark">
-                    <i class="fas fa-coffee me-1"></i>Coffee Maker
-                </span>
-                </div>
+                <p class="text-muted"><?php echo htmlspecialchars($room['description']); ?></p>
               </div>
               <div class="card-footer d-flex justify-content-between align-items-center">
     <h5 class="text-primary mb-0">
-        Rp <?php echo number_format($room['price'], 0, ',', '.'); ?>
-        <small class="price-per-night">/ Malam</small>
+        Min. Spend: Rp <?php echo number_format($room['min_spend'], 0, ',', '.'); ?>
     </h5>
-    <a href="<?php 
-    $roomType = strtolower(str_replace(' ', '_', $room['type']));
-    switch($roomType) {
-        case 'standar':
-            echo '../ROOMS/kamar_standar.php';
-            break;
-        case 'superior':
-            echo '../ROOMS/kamar_superior.php';
-            break;
-        case 'deluxe':
-            echo '../ROOMS/kamar_deluxe.php';
-            break;
-        case 'suite':
-            echo '../ROOMS/kamar_suite.php';
-            break;
-        default:
-            echo 'booking.php?type=' . $roomType;
-    }
-?>" class="btn btn-primary">
-    <i class="fas fa-info-circle me-2"></i>Lihat Detail
+    <a href="../BOOKING/booking.php?table_id=<?php echo $room['id']; ?>" class="btn btn-primary">
+    <i class="fas fa-calendar-check me-2"></i>Pesan Meja
 </a>
 </div>
             </div>

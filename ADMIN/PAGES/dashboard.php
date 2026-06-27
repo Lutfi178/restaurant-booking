@@ -13,42 +13,42 @@ $pending_bookings = 0;
 
 try {
     // Total bookings
-    $result = $conn->query("SELECT COUNT(*) AS total FROM bookings");
+    $result = $conn->query("SELECT COUNT(*) AS total FROM reservations");
     if ($result) {
         $row = $result->fetch_assoc();
         $total_bookings = $row['total'];
     }
 
     // Total customers
-    $result = $conn->query("SELECT COUNT(*) AS total FROM customers");
+    $result = $conn->query("SELECT COUNT(*) AS total FROM users");
     if ($result) {
         $row = $result->fetch_assoc();
         $total_customers = $row['total'];
     }
 
-    // Available rooms
-    $result = $conn->query("SELECT COUNT(*) AS total FROM rooms WHERE available = true");
+    // Available rooms (tables)
+    $result = $conn->query("SELECT COUNT(*) AS total FROM restaurant_tables WHERE status = 'available'");
     if ($result) {
         $row = $result->fetch_assoc();
         $available_rooms = $row['total'];
     }
 
-    // Total rooms
-    $result = $conn->query("SELECT COUNT(*) AS total FROM rooms");
+    // Total rooms (tables)
+    $result = $conn->query("SELECT COUNT(*) AS total FROM restaurant_tables");
     if ($result) {
         $row = $result->fetch_assoc();
         $total_rooms = $row['total'];
     }
 
     // Pending payments
-    $result = $conn->query("SELECT COUNT(*) AS total FROM bookings WHERE payment_status = 'pending'");
+    $result = $conn->query("SELECT COUNT(*) AS total FROM payments WHERE status = 'pending'");
     if ($result) {
         $row = $result->fetch_assoc();
         $pending_payments = $row['total'];
     }
 
     // Pending bookings
-    $result = $conn->query("SELECT COUNT(*) AS total FROM bookings WHERE booking_status = 'pending'");
+    $result = $conn->query("SELECT COUNT(*) AS total FROM reservations WHERE status = 'pending'");
     if ($result) {
         $row = $result->fetch_assoc();
         $pending_bookings = $row['total'];
@@ -209,9 +209,9 @@ try {
                     <div class="col-md-3">
                         <div class="card bg-success text-white h-100">
                             <div class="card-body">
-                                <h5 class="card-title">Total Tamu</h5>
+                                <h5 class="card-title">Total Pelanggan</h5>
                                 <p class="card-text fs-3 mb-0"><?php echo $total_customers; ?></p>
-                                <small>Tamu terdaftar</small>
+                                <small>Pelanggan terdaftar</small>
                             </div>
                         </div>
                     </div>
@@ -219,9 +219,9 @@ try {
                     <div class="col-md-3">
                         <div class="card bg-warning text-white h-100">
                             <div class="card-body">
-                                <h5 class="card-title">Kamar Tersedia</h5>
+                                <h5 class="card-title">Meja Tersedia</h5>
                                 <p class="card-text fs-3 mb-0"><?php echo $available_rooms; ?></p>
-                                <small>Dari <?php echo $total_rooms; ?> total kamar</small>
+                                <small>Dari <?php echo $total_rooms; ?> total meja</small>
                             </div>
                         </div>
                     </div>
@@ -237,7 +237,7 @@ try {
                             </div>
                             <?php if ($pending_issues > 0): ?>
                             <div class="card-footer bg-danger border-top border-white border-opacity-25">
-                                <a href="../UPDATE/pembayaran.php" class="text-white text-decoration-none">
+                                <a href="pembayaran.php" class="text-white text-decoration-none">
                                     <i class="fas fa-arrow-right"></i> Lihat Detail
                                 </a>
                             </div>

@@ -18,12 +18,12 @@ function generateVA() {
 
 // Function untuk check payment status
 function checkPaymentStatus($conn, $bookingId) {
-    $stmt = $conn->prepare("SELECT payment_status FROM bookings WHERE id = ?");
+    $stmt = $conn->prepare("SELECT status FROM payments WHERE reservation_id = ?");
     $stmt->bind_param("i", $bookingId);
     $stmt->execute();
     $result = $stmt->get_result();
     $row = $result->fetch_assoc();
-    return $row['payment_status'] ?? 'pending';
+    return $row['status'] ?? 'pending';
 }
 
 // AJAX Payment Status Check
@@ -39,11 +39,11 @@ if (!isset($_SESSION['virtual_account'])) {
     $_SESSION['virtual_account'] = $virtualAccount;
     
     try {
-        // Update booking dengan VA
-        $stmt = $conn->prepare("UPDATE bookings SET 
+        // Update payment with VA
+        $stmt = $conn->prepare("UPDATE payments SET 
             virtual_account = ?,
             payment_method = ?
-            WHERE id = ?");
+            WHERE reservation_id = ?");
         
         $stmt->bind_param("ssi", 
             $virtualAccount,
@@ -78,18 +78,18 @@ $deadline = date('Y-m-d H:i:s', strtotime('+24 hours'));
     <link rel="icon" type="image/png" href="../ASSETS/pagelogo.png">
     <style>
 :root {
-    --primary: #2C3639;
-    --secondary: #A27B5C;
-    --accent: #DCD7C9;
-    --text: #2C3639;
+    --primary: #0F172A;
+    --secondary: #1E293B;
+    --accent: #F8FAFC;
+    --text: #334155;
     --background: #ffffff;
-    --gold: #C8A951;
+    --gold: #D4AF37;
 }
 
 body {
     padding-top: 30px;
-    font-family: 'Roboto', sans-serif;
-    background-color: #F5F5F5;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #F8FAFC;
 }
 
 .container {

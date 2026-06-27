@@ -248,7 +248,7 @@ $userEmail = isset($userData['email']) ? $userData['email'] : (isset($_SESSION['
                                     <i class="fas fa-concierge-bell me-2"></i>Permintaan Khusus
                                 </label>
                                 <textarea id="special_requests" name="special_requests" class="form-control" 
-                                    placeholder="Contoh: Extra bed, Early check-in, Late check-out, dll"></textarea>
+                                    placeholder="Contoh: Meja dekat jendela, alergi makanan, area bebas asap rokok, dll"></textarea>
                             </div>
                         </div>
                     </div>

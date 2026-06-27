@@ -7,7 +7,7 @@ include('../INCLUDES/header.php');
 $username = isset($_SESSION['username']) ? $_SESSION['username'] : 'Guest';
 $email = isset($_SESSION['email']) ? $_SESSION['email'] : '';
 
-$rooms_query = "SELECT * FROM rooms WHERE available = 1 LIMIT 3";
+$rooms_query = "SELECT * FROM restaurant_tables WHERE status = 'available' LIMIT 3";
 $rooms_result = $conn->query($rooms_query);
 ?>
 
@@ -278,7 +278,7 @@ body {
                         </div>
                         <div class="contact-info-text">
                             <h5>Email</h5>
-                            <p class="text-muted mb-0">info@hotelbooking.com</p>
+                            <p class="text-muted mb-0">info@dapurrasa.com</p>
                         </div>
                     </div>
                 </div>

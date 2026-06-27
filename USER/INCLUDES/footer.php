@@ -1,7 +1,7 @@
 <footer class="footer mt-5">
     <div class="container">
         <div class="footer-content">
-            <h3 class="mb-3">AURORA HOTEL</h3>
+            <h3 class="mb-3">RESTAURANT DAPUR RASA</h3>
             <div class="contact-info">
                 <p><i class="fas fa-map-marker-alt me-2"></i>Jl. Dr. Rajiman No. 123, Laweyan, Surakarta</p>
                 <p><i class="fas fa-phone me-2"></i>087 817 067 933</p>
@@ -11,15 +11,15 @@
                 <a href="#" class="social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
                 <a href="#" class="social-link" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
             </div>
-            <p class="copyright mt-3">© 2024 Aurora Hotel. All rights reserved</p>
+            <p class="copyright mt-3">© 2026 Restaurant Dapur Rasa. All rights reserved</p>
         </div>
     </div>
 </footer>
 
 <style>
 :root {
-    --primary: #2C3639;
-    --gold: #C8A951;
+    --primary: #0F172A;
+    --gold: #D4AF37;
 }
 
 .footer {

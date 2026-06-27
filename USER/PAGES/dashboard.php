@@ -7,7 +7,7 @@ include('../INCLUDES/header.php');
 $username = isset($_SESSION['username']) ? $_SESSION['username'] : 'Guest';
 $email = isset($_SESSION['email']) ? $_SESSION['email'] : '';
 
-$rooms_query = "SELECT * FROM rooms WHERE available = 1 LIMIT 3";
+$rooms_query = "SELECT * FROM restaurant_tables WHERE status = 'available' LIMIT 3";
 $rooms_result = $conn->query($rooms_query);
 ?>
 
@@ -16,7 +16,7 @@ $rooms_result = $conn->query($rooms_query);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Hotel Booking</title>
+    <title>Dashboard - Restaurant Dapur Rasa</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
     <link rel="icon" type="image/png" href="../ASSETS/pagelogo.png">
@@ -34,11 +34,11 @@ $rooms_result = $conn->query($rooms_query);
 
     <style>
         body {
-            font-family: 'Roboto', sans-serif;
-            background-color: #F5F5F5;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F8FAFC;
         }
         .topbar {
-        background: linear-gradient(45deg, #424242, #616161);
+        background: linear-gradient(45deg, #0F172A, #1E293B);
         height: 40px;
         position: fixed;
         width: 100%;
@@ -69,7 +69,7 @@ $rooms_result = $conn->query($rooms_query);
     }
 
     .user-profile i {
-        color: #C8A951;
+        color: #D4AF37;
     }
 
         .navbar {
@@ -86,7 +86,7 @@ $rooms_result = $conn->query($rooms_query);
     }
 
         .hero {
-            background: linear-gradient(45deg, #1A1A1A, #2C3639);
+            background: linear-gradient(45deg, #0F172A, #1E293B);
             color: white;
             padding: 80px 0;
             margin-bottom: 50px;
@@ -98,7 +98,7 @@ $rooms_result = $conn->query($rooms_query);
         .card {
             border: none;
             border-radius: 15px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
             transition: all 0.3s;
             overflow: hidden;
             height: 100%;
@@ -106,15 +106,15 @@ $rooms_result = $conn->query($rooms_query);
 
         .card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
         }
 
         .card-header {
-            background: #2C3639;
-            color: #DAA520;
+            background: #0F172A;
+            color: #D4AF37;
             border-radius: 15px 15px 0 0 !important;
             padding: 20px;
-            border-bottom: 2px solid #B8860B;
+            border-bottom: 2px solid #D4AF37;
         }
 
         .card-img-top {
@@ -123,7 +123,7 @@ $rooms_result = $conn->query($rooms_query);
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, #B8860B, #DAA520);
+            background: linear-gradient(135deg, #B8860B, #D4AF37);
             border: none;
             padding: 10px 25px;
             border-radius: 50px;
@@ -222,8 +222,8 @@ $rooms_result = $conn->query($rooms_query);
                     </div>
                     <div class="card-body">
                         <p class="card-text">
-                            Menjadi hotel terkemuka di wilayah ini dengan memberikan pelayanan luar biasa 
-                            dan pengalaman tak terlupakan bagi tamu kami.
+                            Menjadi restoran terkemuka di wilayah ini dengan memberikan hidangan luar biasa 
+                            dan pengalaman kuliner tak terlupakan bagi pelanggan kami.
                         </p>
                     </div>
                 </div>
@@ -235,8 +235,8 @@ $rooms_result = $conn->query($rooms_query);
                     </div>
                     <div class="card-body">
                         <p class="card-text">
-                            Memberikan layanan perhotelan terbaik dengan menciptakan lingkungan yang nyaman 
-                            dan ramah bagi setiap tamu.
+                            Memberikan layanan kuliner terbaik dengan menciptakan lingkungan makan yang nyaman 
+                            dan ramah bagi setiap pelanggan.
                         </p>
                     </div>
                 </div>
@@ -254,30 +254,30 @@ $rooms_result = $conn->query($rooms_query);
                 <div class="row g-4">
                     <div class="col-md-3">
                         <div class="text-center">
-                            <i class="fas fa-swimming-pool fa-3x text-primary mb-3"></i>
-                            <h5>Kolam Renang</h5>
-                            <p class="text-muted">Kolam renang outdoor dengan pemandangan kota</p>
+                            <i class="fas fa-chair fa-3x text-primary mb-3"></i>
+                            <h5>VIP Room</h5>
+                            <p class="text-muted">Ruangan privat eksklusif untuk berbagai acara khusus</p>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="text-center">
                             <i class="fas fa-utensils fa-3x text-primary mb-3"></i>
-                            <h5>Restoran</h5>
-                            <p class="text-muted">Restoran dengan masakan lokal dan internasional</p>
+                            <h5>Menu Istimewa</h5>
+                            <p class="text-muted">Hidangan lokal dan internasional pilihan chef terbaik</p>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="text-center">
-                            <i class="fas fa-spa fa-3x text-primary mb-3"></i>
-                            <h5>Spa & Gym</h5>
-                            <p class="text-muted">Fasilitas spa dan gym lengkap</p>
+                            <i class="fas fa-leaf fa-3x text-primary mb-3"></i>
+                            <h5>Area Outdoor</h5>
+                            <p class="text-muted">Suasana makan terbuka yang asri dan sejuk</p>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="text-center">
                             <i class="fas fa-wifi fa-3x text-primary mb-3"></i>
                             <h5>Wi-Fi Gratis</h5>
-                            <p class="text-muted">Koneksi internet cepat di seluruh area</p>
+                            <p class="text-muted">Koneksi internet cepat untuk menemani bersantap</p>
                         </div>
                     </div>
                 </div>
@@ -299,8 +299,8 @@ $rooms_result = $conn->query($rooms_query);
                                 <div class="d-flex align-items-center mb-3">
                                     <i class="fas fa-percentage fa-2x text-primary me-3"></i>
                                     <div>
-                                        <h5 class="mb-1">Diskon Menginap</h5>
-                                        <p class="text-muted mb-0">Hemat hingga 25% untuk menginap 3 malam</p>
+                                        <h5 class="mb-1">Diskon Makan</h5>
+                                        <p class="text-muted mb-0">Hemat hingga 25% untuk reservasi meja VIP</p>
                                     </div>
                                 </div>
                                 <a href="#" class="btn btn-outline-primary btn-sm">Lihat Detail</a>
@@ -313,8 +313,8 @@ $rooms_result = $conn->query($rooms_query);
                                 <div class="d-flex align-items-center mb-3">
                                     <i class="fas fa-utensils fa-2x text-primary me-3"></i>
                                     <div>
-                                        <h5 class="mb-1">Paket Sarapan</h5>
-                                        <p class="text-muted mb-0">Gratis sarapan untuk 2 orang setiap hari</p>
+                                        <h5 class="mb-1">Paket Hidangan Penutup</h5>
+                                        <p class="text-muted mb-0">Gratis hidangan penutup untuk reservasi keluarga</p>
                                     </div>
                                 </div>
                                 <a href="#" class="btn btn-outline-primary btn-sm">Lihat Detail</a>
@@ -330,7 +330,7 @@ $rooms_result = $conn->query($rooms_query);
     <div class="container my-5">
         <div class="card">
             <div class="card-header">
-                <h4 class="mb-0"><i class="fas fa-comments me-2"></i>Testimoni Tamu</h4>
+                <h4 class="mb-0"><i class="fas fa-comments me-2"></i>Testimoni Pelanggan</h4>
             </div>
             <div class="card-body">
                 <div class="row g-4">
@@ -344,7 +344,7 @@ $rooms_result = $conn->query($rooms_query);
                                     <i class="fas fa-star text-warning"></i>
                                     <i class="fas fa-star text-warning"></i>
                                 </div>
-                                <p class="card-text">"Pelayanan sangat memuaskan, kamar bersih dan nyaman. Akan menginap disini lagi."</p>
+                                <p class="card-text">"Pelayanan sangat memuaskan, tempat bersih dan nyaman. Akan berkunjung kembali."</p>
                                 <div class="d-flex align-items-center mt-3">
                                     <i class="fas fa-user-circle fa-2x text-primary me-3"></i>
                                     <div>
@@ -365,7 +365,7 @@ $rooms_result = $conn->query($rooms_query);
                                     <i class="fas fa-star text-warning"></i>
                                     <i class="fas fa-star text-warning"></i>
                                 </div>
-                                <p class="card-text">"Lokasi strategis, dekat dengan pusat perbelanjaan. Staff ramah dan helpful."</p>
+                                <p class="card-text">"Lokasi strategis, dekat dengan pusat kota. Staf ramah dan pelayanan cepat."</p>
                                 <div class="d-flex align-items-center mt-3">
                                     <i class="fas fa-user-circle fa-2x text-primary me-3"></i>
                                     <div>
@@ -386,7 +386,7 @@ $rooms_result = $conn->query($rooms_query);
                                     <i class="fas fa-star text-warning"></i>
                                     <i class="fas fa-star text-warning"></i>
                                 </div>
-                                <p class="card-text">"Fasilitas lengkap, terutama kolam renang dan gym nya sangat bagus."</p>
+                                <p class="card-text">"Makanannya sangat lezat, suasana VIP room-nya sangat pas untuk makan malam keluarga."</p>
                                 <div class="d-flex align-items-center mt-3">
                                     <i class="fas fa-user-circle fa-2x text-primary me-3"></i>
                                     <div>
@@ -406,7 +406,7 @@ $rooms_result = $conn->query($rooms_query);
     <div class="container my-5">
         <div class="card">
             <div class="card-header">
-                <h4 class="mb-0"><i class="fas fa-images me-2"></i>Galeri Hotel</h4>
+                <h4 class="mb-0"><i class="fas fa-images me-2"></i>Galeri Restoran</h4>
             </div>
             <div class="card-body">
                 <div class="row g-4">

@@ -6,28 +6,28 @@ $customer_count = 0;
 $pending_payments = 0; 
 
 // Query untuk mendapatkan jumlah booking
-$result = $conn->query("SELECT COUNT(*) as total FROM bookings");
+$result = $conn->query("SELECT COUNT(*) as total FROM reservations");
 if ($result) {
     $row = $result->fetch_assoc();
     $booking_count = $row['total'];
 }
 
-// Query untuk mendapatkan jumlah kamar
-$result = $conn->query("SELECT COUNT(*) as total FROM rooms");
+// Query untuk mendapatkan jumlah meja
+$result = $conn->query("SELECT COUNT(*) as total FROM restaurant_tables");
 if ($result) {
     $row = $result->fetch_assoc();
     $room_count = $row['total'];
 }
 
-// Query untuk mendapatkan jumlah customer
-$result = $conn->query("SELECT COUNT(*) as total FROM customers");
+// Query untuk mendapatkan jumlah customer (user)
+$result = $conn->query("SELECT COUNT(*) as total FROM users");
 if ($result) {
     $row = $result->fetch_assoc();
     $customer_count = $row['total'];
 }
 
 // Query untuk mendapatkan jumlah pembayaran pending
-$result = $conn->query("SELECT COUNT(*) as total FROM bookings WHERE payment_status = 'pending'");
+$result = $conn->query("SELECT COUNT(*) as total FROM payments WHERE status = 'pending'");
 if ($result) {
     $row = $result->fetch_assoc();
     $pending_payments = $row['total'];
@@ -50,17 +50,17 @@ if ($result) {
         </li>
         <li class="nav-item">
             <a href="customer.php" class="nav-link text-white <?php echo (basename($_SERVER['PHP_SELF']) == 'customer.php') ? 'active' : ''; ?>">
-                <i class="fas fa-users me-2"></i> Tamu
+                <i class="fas fa-users me-2"></i> Pelanggan
             </a>
         </li>
         <li class="nav-item">
             <a href="tambah_kamar.php" class="nav-link text-white <?php echo (basename($_SERVER['PHP_SELF']) == 'tambah_kamar.php') ? 'active' : ''; ?>">
-                <i class="fas fa-bed me-2"></i> Tambah 
+                <i class="fas fa-chair me-2"></i> Tambah Meja
             </a>
         </li>
         <li class="nav-item">
             <a href="kelola_kamar.php" class="nav-link text-white <?php echo (basename($_SERVER['PHP_SELF']) == 'kelola_kamar.php') ? 'active' : ''; ?>">
-                <i class="fas fa-bed me-2"></i> Kelola
+                <i class="fas fa-chair me-2"></i> Kelola Meja
             </a>
         </li>
         <li class="nav-item">

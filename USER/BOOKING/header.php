@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hotel Suite</title>
+    <title>Restaurant Dapur Rasa</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="../ASSETS/pagelogo.png">
 
     <style>
@@ -30,10 +31,11 @@
     }
 
     .navbar-brand {
+        font-family: 'Cormorant Garamond', serif;
         color: var(--gold) !important;
-        font-weight: bold;
-        font-size: 28px !important;
-        letter-spacing: 1.5px;
+        font-weight: 800;
+        font-size: 34px !important;
+        letter-spacing: 2px;
         text-transform: uppercase;
     }
 
@@ -134,7 +136,7 @@
 <body>
     <nav class="navbar navbar-expand-lg navbar-light">
         <div class="container">
-            <a class="navbar-brand" href="dashboard.php">HOTEL SUITE</a>
+            <a class="navbar-brand" href="dashboard.php">RESTAURANT DAPUR RASA</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -144,7 +146,7 @@
                         <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'dashboard.php' ? 'active' : ''; ?>" href="dashboard.php">Beranda</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'kamar.php' ? 'active' : ''; ?>" href="kamar.php">Kamar</a>
+                        <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'kamar.php' ? 'active' : ''; ?>" href="kamar.php">Meja</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) == 'fasilitas.php' ? 'active' : ''; ?>" href="fasilitas.php">Fasilitas</a>

@@ -3,19 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aurora Hotel</title>
+    <title>Restaurant Dapur Rasa</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="USER/ASSETS/pagelogo.png">
 
     <style>
 :root {
-    --primary: #2C3639;
-    --secondary: #A27B5C;
-    --accent: #DCD7C9;
-    --text: #2C3639;
+    --primary: #0F172A;
+    --secondary: #1E293B;
+    --accent: #F8FAFC;
+    --text: #334155;
     --background: #ffffff;
-    --gold: #C8A951;
+    --gold: #D4AF37;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
 /* Top Bar */
@@ -66,10 +71,11 @@
 }
 
 .navbar-brand {
+    font-family: 'Cormorant Garamond', serif;
     color: var(--gold) !important;
-    font-weight: bold;
-    font-size: 28px !important;
-    letter-spacing: 1.5px;
+    font-weight: 800;
+    font-size: 34px !important;
+    letter-spacing: 2px;
     text-transform: uppercase;
 }
 
@@ -254,7 +260,7 @@
     <!-- Main Navbar -->
     <nav class="navbar navbar-expand-lg navbar-light">
         <div class="container">
-            <a class="navbar-brand" href="dashboard.php">AURORA HOTEL</a>
+            <a class="navbar-brand" href="dashboard.php">RESTAURANT DAPUR RASA</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -276,17 +282,17 @@
                 <div class="carousel-item active" data-bs-interval="3000">
                     <img src="USER/ASSETS/view 1.jpg" 
                         class="d-block w-100" 
-                        alt="Hotel View 1">
+                        alt="Restaurant View 1">
                 </div>
                 <div class="carousel-item" data-bs-interval="3000">
                     <img src="USER/ASSETS/view 2.jpg" 
                         class="d-block w-100" 
-                        alt="Hotel View 2">
+                        alt="Restaurant View 2">
                 </div>
                 <div class="carousel-item" data-bs-interval="3000">
                     <img src="USER/ASSETS/view 3.jpg" 
                         class="d-block w-100" 
-                        alt="Hotel View 3">
+                        alt="Restaurant View 3">
                 </div>
             </div>
             <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
@@ -329,8 +335,8 @@
                     </div>
                     <div class="card-body">
                         <p class="card-text">
-                            Menjadi hotel terkemuka di wilayah ini dengan memberikan pelayanan luar biasa 
-                            dan pengalaman tak terlupakan bagi tamu kami.
+                            Menjadi restoran terkemuka di wilayah ini dengan memberikan hidangan luar biasa 
+                            dan pengalaman kuliner tak terlupakan bagi pelanggan kami.
                         </p>
                     </div>
                 </div>
@@ -342,8 +348,8 @@
                     </div>
                     <div class="card-body">
                         <p class="card-text">
-                            Memberikan layanan perhotelan terbaik dengan menciptakan lingkungan yang nyaman 
-                            dan ramah bagi setiap tamu.
+                            Memberikan layanan kuliner terbaik dengan menciptakan lingkungan makan yang nyaman 
+                            dan ramah bagi setiap pelanggan.
                         </p>
                     </div>
                 </div>
@@ -361,30 +367,30 @@
                 <div class="row g-4">
                     <div class="col-md-3">
                         <div class="text-center">
-                            <i class="fas fa-swimming-pool fa-3x text-primary mb-3"></i>
-                            <h5>Kolam Renang</h5>
-                            <p class="text-muted">Kolam renang outdoor dengan pemandangan kota</p>
+                            <i class="fas fa-chair fa-3x text-primary mb-3"></i>
+                            <h5>VIP Room</h5>
+                            <p class="text-muted">Ruangan privat eksklusif untuk berbagai acara khusus</p>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="text-center">
                             <i class="fas fa-utensils fa-3x text-primary mb-3"></i>
-                            <h5>Restoran</h5>
-                            <p class="text-muted">Restoran dengan masakan lokal dan internasional</p>
+                            <h5>Menu Istimewa</h5>
+                            <p class="text-muted">Hidangan lokal dan internasional pilihan chef terbaik</p>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="text-center">
-                            <i class="fas fa-spa fa-3x text-primary mb-3"></i>
-                            <h5>Spa & Gym</h5>
-                            <p class="text-muted">Fasilitas spa dan gym lengkap</p>
+                            <i class="fas fa-leaf fa-3x text-primary mb-3"></i>
+                            <h5>Area Outdoor</h5>
+                            <p class="text-muted">Suasana makan terbuka yang asri dan sejuk</p>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="text-center">
                             <i class="fas fa-wifi fa-3x text-primary mb-3"></i>
                             <h5>Wi-Fi Gratis</h5>
-                            <p class="text-muted">Koneksi internet cepat di seluruh area</p>
+                            <p class="text-muted">Koneksi internet cepat untuk menemani bersantap</p>
                         </div>
                     </div>
                 </div>
@@ -406,8 +412,8 @@
                                 <div class="d-flex align-items-center mb-3">
                                     <i class="fas fa-percentage fa-2x text-primary me-3"></i>
                                     <div>
-                                        <h5 class="mb-1">Diskon Menginap</h5>
-                                        <p class="text-muted mb-0">Hemat hingga 25% untuk menginap 3 malam</p>
+                                        <h5 class="mb-1">Diskon Makan</h5>
+                                        <p class="text-muted mb-0">Hemat hingga 25% untuk reservasi meja VIP</p>
                                     </div>
                                 </div>
                                 <a href="#" class="btn btn-outline-primary btn-sm">Lihat Detail</a>
@@ -420,8 +426,8 @@
                                 <div class="d-flex align-items-center mb-3">
                                     <i class="fas fa-utensils fa-2x text-primary me-3"></i>
                                     <div>
-                                        <h5 class="mb-1">Paket Sarapan</h5>
-                                        <p class="text-muted mb-0">Gratis sarapan untuk 2 orang setiap hari</p>
+                                        <h5 class="mb-1">Paket Hidangan Penutup</h5>
+                                        <p class="text-muted mb-0">Gratis hidangan penutup untuk reservasi keluarga</p>
                                     </div>
                                 </div>
                                 <a href="#" class="btn btn-outline-primary btn-sm">Lihat Detail</a>
@@ -437,7 +443,7 @@
     <div class="container my-5">
         <div class="card">
             <div class="card-header">
-                <h4 class="mb-0"><i class="fas fa-comments me-2"></i>Testimoni Tamu</h4>
+                <h4 class="mb-0"><i class="fas fa-comments me-2"></i>Testimoni Pelanggan</h4>
             </div>
             <div class="card-body">
                 <div class="row g-4">
@@ -451,7 +457,7 @@
                                     <i class="fas fa-star text-warning"></i>
                                     <i class="fas fa-star text-warning"></i>
                                 </div>
-                                <p class="card-text">"Pelayanan sangat memuaskan, kamar bersih dan nyaman. Akan menginap disini lagi."</p>
+                                <p class="card-text">"Pelayanan sangat memuaskan, tempat bersih dan nyaman. Akan berkunjung kembali."</p>
                                 <div class="d-flex align-items-center mt-3">
                                     <i class="fas fa-user-circle fa-2x text-primary me-3"></i>
                                     <div>
@@ -472,7 +478,7 @@
                                     <i class="fas fa-star text-warning"></i>
                                     <i class="fas fa-star text-warning"></i>
                                 </div>
-                                <p class="card-text">"Lokasi strategis, dekat dengan pusat perbelanjaan. Staff ramah dan helpful."</p>
+                                <p class="card-text">"Lokasi strategis, dekat dengan pusat kota. Staf ramah dan pelayanan cepat."</p>
                                 <div class="d-flex align-items-center mt-3">
                                     <i class="fas fa-user-circle fa-2x text-primary me-3"></i>
                                     <div>
@@ -493,7 +499,7 @@
                                     <i class="fas fa-star text-warning"></i>
                                     <i class="fas fa-star text-warning"></i>
                                 </div>
-                                <p class="card-text">"Fasilitas lengkap, terutama kolam renang dan gym nya sangat bagus."</p>
+                                <p class="card-text">"Makanannya sangat lezat, suasana VIP room-nya sangat pas untuk makan malam keluarga."</p>
                                 <div class="d-flex align-items-center mt-3">
                                     <i class="fas fa-user-circle fa-2x text-primary me-3"></i>
                                     <div>
@@ -513,7 +519,7 @@
     <div class="container my-5">
         <div class="card">
             <div class="card-header">
-                <h4 class="mb-0"><i class="fas fa-images me-2"></i>Galeri Hotel</h4>
+                <h4 class="mb-0"><i class="fas fa-images me-2"></i>Galeri Restoran</h4>
             </div>
             <div class="card-body">
                 <div class="row g-4">

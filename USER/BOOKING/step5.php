@@ -9,18 +9,18 @@
     <link rel="icon" type="image/png" href="../ASSETS/pagelogo.png">
     <style>
         :root {
-            --primary: #2C3639;
-            --secondary: #A27B5C;
-            --accent: #DCD7C9;
-            --text: #2C3639;
+            --primary: #0F172A;
+            --secondary: #1E293B;
+            --accent: #F8FAFC;
+            --text: #334155;
             --background: #ffffff;
-            --gold: #C8A951;
+            --gold: #D4AF37;
         }
 
         body {
             padding-top: 30px;
-            font-family: 'Roboto', sans-serif;
-            background-color: #F5F5F5;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F8FAFC;
         }
 
         .container {
@@ -337,6 +337,8 @@
                                     </label>
                                 </div>
                             </div>
+                        </div>
+                    </div>
 
                     <div class="info-section">
                         <h5 class="mb-4">

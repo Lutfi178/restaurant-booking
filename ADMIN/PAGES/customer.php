@@ -5,11 +5,11 @@ if (session_status() == PHP_SESSION_NONE) {
 
 include('../INCLUDES/db.php');
 
-// Query untuk customers
+// Query untuk users
 $stmtCustomers = $conn->prepare("
     SELECT 
-        id, name, email, phone, address, created_at
-    FROM customers
+        id, username as name, email, phone, address, created_at
+    FROM users
     ORDER BY created_at DESC
 ");
 $stmtCustomers->execute();
@@ -22,26 +22,26 @@ $customers = $resultCustomers->fetch_all(MYSQLI_ASSOC);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Customer</title>
+    <title>Data Pelanggan - Restaurant Dapur Rasa</title>
     <link rel="icon" type="image/png" href="../ASSETS/pagelogo.png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
     <style>
         :root {
-            --primary-color: #424242;
-            --primary-hover: #616161;
+            --primary-color: #0F172A;
+            --primary-hover: #1E293B;
             --primary-light: #f8f9fa;
             --primary-border: #e0e0e0;
         }
 
         body {
-            font-family: 'Roboto', sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: var(--primary-light);
         }
 
         .sidebar {
             min-height: 100vh;
-            background: linear-gradient(45deg, #424242, #616161);
+            background: linear-gradient(45deg, #0F172A, #1E293B);
             box-shadow: 2px 0 15px rgba(0,0,0,0.2);
         }
 
@@ -66,92 +66,36 @@ $customers = $resultCustomers->fetch_all(MYSQLI_ASSOC);
         }
 
         .card-header {
-            background: linear-gradient(45deg, #424242, #616161);
+            background: linear-gradient(45deg, #0F172A, #1E293B);
             color: white;
             border-radius: 15px 15px 0 0 !important;
             padding: 20px;
         }
 
         .table th {
-            background: linear-gradient(45deg, #424242, #616161);
+            background: linear-gradient(45deg, #0F172A, #1E293B);
             color: white;
             font-weight: 500;
-        }
-
-        .btn-action {
-            padding: 5px 10px;
-            border-radius: 50px;
-            transition: all 0.3s;
-        }
-
-        .btn-action:hover {
-            transform: translateY(-2px);
-        }
-
-        .btn-light {
-            background: #fff;
-            border: 1px solid #e0e0e0;
-            color: #424242;
-        }
-
-        .btn-light:hover {
-            background: #f8f9fa;
-            border-color: #424242;
-        }
-
-        .form-select {
-            border-radius: 10px;
-            padding: 8px 12px;
-            border-color: #e0e0e0;
-        }
-
-        .form-select:focus {
-            border-color: #424242;
-            box-shadow: 0 0 0 0.2rem rgba(66, 66, 66, 0.25);
         }
 
         .table-hover tbody tr:hover {
-            background-color: rgba(66, 66, 66, 0.05);
+            background-color: rgba(15, 23, 42, 0.05);
         }
 
-        .badge {
-            padding: 8px 12px;
-            border-radius: 50px;
-            font-weight: 500;
-        }
-
-        .btn-info {
-            background: #424242;
+        .confirm-delete {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            background-color: #dc3545;
             border: none;
             color: white;
+            transition: all 0.3s;
         }
 
-        .btn-info:hover {
-            background: #616161;
+        .confirm-delete:hover {
+            background-color: #c82333;
+            transform: translateY(-2px);
         }
-
-        .btn-danger {
-            background: #d32f2f;
-            border: none;
-        }
-
-        .btn-danger:hover {
-            background: #b71c1c;
-        }
-        .confirm-delete {
-        padding: 6px 12px;
-        border-radius: 20px;
-        font-size: 0.85em;
-        background-color: #dc3545;
-        border: none;
-        color: white;
-        transition: all 0.3s;
-    }
-
-    .confirm-delete:hover {
-        background-color: #c82333;
-        transform: translateY(-2px);
-    }
     </style>
 </head>
 <body>
@@ -164,7 +108,7 @@ $customers = $resultCustomers->fetch_all(MYSQLI_ASSOC);
                 <div class="card">
                     <div class="card-header d-flex justify-content-between align-items-center">
                         <h4 class="mb-0">
-                            <i class="fas fa-users me-2"></i>Data Tamu
+                            <i class="fas fa-users me-2"></i>Data Pelanggan
                         </h4>
                         <button class="btn btn-light" onclick="location.reload()">
                             <i class="fas fa-sync-alt me-2"></i>Refresh
@@ -191,8 +135,8 @@ $customers = $resultCustomers->fetch_all(MYSQLI_ASSOC);
                                                 <td><?php echo $customer['id']; ?></td>
                                                 <td><?php echo htmlspecialchars($customer['name']); ?></td>
                                                 <td><?php echo htmlspecialchars($customer['email']); ?></td>
-                                                <td><?php echo htmlspecialchars($customer['phone']); ?></td>
-                                                <td><?php echo htmlspecialchars($customer['address']); ?></td>
+                                                <td><?php echo htmlspecialchars($customer['phone'] ?? '-'); ?></td>
+                                                <td><?php echo htmlspecialchars($customer['address'] ?? '-'); ?></td>
                                                 <td><?php echo date('d/m/Y H:i', strtotime($customer['created_at'])); ?></td>
                                                 <td>
                                                     <button class="btn btn-danger confirm-delete" 
@@ -207,7 +151,7 @@ $customers = $resultCustomers->fetch_all(MYSQLI_ASSOC);
                                     <?php else: ?>
                                         <tr>
                                             <td colspan="7" class="text-center py-4">
-                                                <i class="fas fa-inbox me-2"></i>Tidak ada data tamu
+                                                <i class="fas fa-inbox me-2"></i>Tidak ada data pelanggan
                                             </td>
                                         </tr>
                                     <?php endif; ?>
@@ -229,8 +173,8 @@ $customers = $resultCustomers->fetch_all(MYSQLI_ASSOC);
             const customerId = $(this).data('id');
             
             Swal.fire({
-                title: 'Hapus Data?',
-                text: `Apakah Anda yakin ingin menghapus data tamu dengan ID ${customerId}?`,
+                title: 'Hapus Data Pelanggan?',
+                text: `Apakah Anda yakin ingin menghapus data pelanggan dengan ID ${customerId}?`,
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#dc3545',
@@ -243,9 +187,14 @@ $customers = $resultCustomers->fetch_all(MYSQLI_ASSOC);
                         url: 'delete_customer.php',
                         type: 'POST',
                         data: { id: customerId },
+                        dataType: 'json',
                         success: function(response) {
-                            Swal.fire('Berhasil!', 'Data tamu berhasil dihapus.', 'success')
-                                .then(() => location.reload());
+                            if (response.success) {
+                                Swal.fire('Berhasil!', 'Data pelanggan berhasil dihapus.', 'success')
+                                    .then(() => location.reload());
+                            } else {
+                                Swal.fire('Gagal!', 'Gagal menghapus pelanggan: ' + response.error, 'error');
+                            }
                         },
                         error: function() {
                             Swal.fire('Error!', 'Terjadi kesalahan saat menghapus data.', 'error');
